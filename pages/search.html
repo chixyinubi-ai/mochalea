@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Поиск — Моккалея</title>
+
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../fonts/base.css">
+    <link rel="stylesheet" href="../fonts/header.css">
+    <link rel="stylesheet" href="../fonts/footer.css">
+    <link rel="stylesheet" href="../fonts/product.css">
+    <link rel="stylesheet" href="../fonts/responsive.css">
+<link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+    <link rel="apple-touch-icon" href="../img/logo.svg">
+    <meta
+      name="description"
+      content="Поиск товаров по каталогу «Моккалея»."
+    />
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
+
+    <main class="page">
+      <div class="breadcrumbs">
+        <a href="../index.html">Главная</a> &gt; Поиск
+      </div>
+
+      <h1 class="page-title">Поиск по каталогу</h1>
+
+      <form class="search-page-form" id="search-page-form" role="search">
+        <label class="visually-hidden" for="search-query">Что ищем?</label>
+        <input
+          type="search"
+          id="search-query"
+          name="q"
+          class="search-page-input"
+          placeholder="Корм, ошейник, свитер…"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Найти</button>
+      </form>
+
+      <div class="search-chips" id="search-chips" aria-label="Популярные запросы">
+        <button type="button" class="chip" data-chip="корм">корм</button>
+        <button type="button" class="chip" data-chip="кош">кошки</button>
+        <button type="button" class="chip" data-chip="собак">собаки</button>
+        <button type="button" class="chip" data-chip="шерст">шерсть</button>
+        <button type="button" class="chip" data-chip="одежд">одежда</button>
+        <button type="button" class="chip" data-chip="игруш">игрушки</button>
+      </div>
+
+      <p class="search-status" id="search-status"></p>
+
+      <div class="product-grid" id="search-grid"></div>
+
+      <div class="empty-state empty-state--compact" id="search-empty" hidden>
+        <div class="empty-state__icon icon-search"></div>
+        <h3 class="empty-state__title">Ничего не нашлось</h3>
+        <p class="empty-state__text">Попробуйте другой запрос или загляните в каталог.</p>
+        <a href="catalog.html" class="btn btn-primary">Открыть каталог</a>
+      </div>
+
+      <div class="search-recent" id="search-recent" hidden>
+        <h2 class="page-subtitle page-subtitle--left">Недавние запросы</h2>
+        <div class="search-chips" id="search-recent-list"></div>
+        <button type="button" class="link-btn" id="search-clear">Очистить историю</button>
+      </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/product-actions.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/search.js"></script>
+  </body>
+</html>

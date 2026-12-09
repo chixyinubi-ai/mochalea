@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Каталог — Моккалея</title>
+
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../fonts/base.css">
+    <link rel="stylesheet" href="../fonts/header.css">
+    <link rel="stylesheet" href="../fonts/footer.css">
+    <link rel="stylesheet" href="../fonts/catalog.css">
+    <link rel="stylesheet" href="../fonts/product.css">
+    <link rel="stylesheet" href="../fonts/responsive.css">
+<link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+    <link rel="apple-touch-icon" href="../img/logo.svg">
+    <meta
+      name="description"
+      content="Каталог товаров для кошек, собак, грызунов и птиц: корма, одежда, аксессуары и средства по уходу."
+    />
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
+
+    <main class="catalog-page">
+      <div class="breadcrumbs">
+        <a href="../index.html">Главная</a> &gt; Каталог
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="filters" id="filters">
+          <h2 class="filters-title">Фильтры:</h2>
+          <form action="" id="filters-form">
+            <fieldset class="filter-group">
+              <legend class="visually-hidden">Питомец</legend>
+              <label class="filter-option">
+                <input type="checkbox" name="cat" value="cats" />
+                <span>Кошки</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="cat" value="dogs" />
+                <span>Собаки</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="cat" value="rodents" />
+                <span>Грызуны</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" name="cat" value="birds" />
+                <span>Птицы</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="filter-group">
+              <legend class="filter-subtitle">Цена</legend>
+              <div class="price-row">
+                <label class="price-field">
+                  <span class="price-label">от</span>
+                  <input
+                    type="number"
+                    name="priceMin"
+                    placeholder="150 руб."
+                    min="0"
+                    class="price-input"
+                  />
+                </label>
+                <label class="price-field">
+                  <span class="price-label">до</span>
+                  <input
+                    type="number"
+                    name="priceMax"
+                    placeholder="15000 руб."
+                    min="0"
+                    class="price-input"
+                  />
+                </label>
+              </div>
+            </fieldset>
+          </form>
+        </aside>
+
+        <section class="catalog-content">
+          <div class="catalog-topbar">
+            <span class="catalog-count" id="catalog-count"></span>
+            <label class="catalog-sort">
+              <span class="catalog-sort__label">Сортировка:</span>
+              <select id="sort-select" class="catalog-sort__select">
+                <option value="popular">по популярности</option>
+                <option value="price-asc">сначала дешёвые</option>
+                <option value="price-desc">сначала дорогие</option>
+                <option value="title-asc">по названию</option>
+              </select>
+            </label>
+          </div>
+
+          <form class="food-calc" id="food-calc" novalidate>
+            <h2 class="food-calc__title">Сколько корма нужно питомцу?</h2>
+            <p class="food-calc__subtitle">
+              Укажите вес животного и срок — посчитаем, сколько килограммов
+              корма купить.
+            </p>
+
+            <div class="food-calc__grid">
+              <label class="field food-calc__field">
+                <span class="field__label">Тип животного</span>
+                <select name="pet" class="field__select">
+                  <option value="cat">Кошка</option>
+                  <option value="dog">Собака</option>
+                  <option value="rodent">Грызун</option>
+                  <option value="bird">Птица</option>
+                </select>
+              </label>
+
+              <label class="field food-calc__field">
+                <span class="field__label">Вес животного, кг</span>
+                <input
+                  type="number"
+                  name="weight"
+                  min="0.1"
+                  max="100"
+                  step="0.1"
+                  placeholder="Например, 4.5"
+                  class="food-calc__input"
+                />
+                <small class="field__error" data-error-for="weight"></small>
+              </label>
+
+              <label class="field food-calc__field">
+                <span class="field__label">На сколько покупаете</span>
+                <input
+                  type="number"
+                  name="days"
+                  min="1"
+                  max="365"
+                  step="1"
+                  placeholder="Например, 30"
+                  class="food-calc__input"
+                />
+                <small class="field__error" data-error-for="days"></small>
+              </label>
+            </div>
+
+            <details class="food-calc__advanced">
+              <summary>Скорректировать активность и тип корма</summary>
+              <div class="food-calc__advanced-grid">
+                <label class="field food-calc__field">
+                  <span class="field__label">Активность</span>
+                  <select name="activity" class="field__select">
+                    <option value="low">Низкая</option>
+                    <option value="normal" selected>Обычная</option>
+                    <option value="high">Высокая</option>
+                  </select>
+                </label>
+
+                <label class="field food-calc__field">
+                  <span class="field__label">Тип корма</span>
+                  <select name="foodType" class="field__select">
+                    <option value="dry" selected>Сухой</option>
+                    <option value="wet">Влажный</option>
+                  </select>
+                </label>
+              </div>
+            </details>
+
+            <div class="food-calc__actions">
+              <button type="submit" class="btn btn-primary">Рассчитать</button>
+              <button type="reset" class="btn btn-secondary food-calc__reset">
+                Сбросить
+              </button>
+            </div>
+
+            <output
+              class="food-calc__result"
+              id="food-calc-result"
+              for="food-calc"
+              aria-live="polite"
+            >
+              <span class="food-calc__placeholder"
+                >Результат появится здесь.</span
+              >
+            </output>
+          </form>
+
+          <div class="product-grid" id="product-grid"></div>
+
+          <p class="catalog-empty" id="catalog-empty" hidden>
+            Ничего не найдено. Попробуйте изменить фильтры.
+          </p>
+
+          <div class="catalog-more" id="catalog-more">
+            <button type="button" class="btn btn-secondary" id="show-more">
+              Показать еще
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/product-actions.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/catalog.js"></script>
+    <script src="../js/food_calc.js"></script>
+  </body>
+</html>

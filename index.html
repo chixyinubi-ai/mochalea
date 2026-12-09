@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моккалея — Главная</title>
+
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="fonts/base.css">
+    <link rel="stylesheet" href="fonts/header.css">
+    <link rel="stylesheet" href="fonts/footer.css">
+    <link rel="stylesheet" href="fonts/home.css">
+    <link rel="stylesheet" href="fonts/responsive.css">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+    <link rel="apple-touch-icon" href="img/logo.svg">
+    <meta
+      name="description"
+      content="«Моккалея» — сервис доставки товаров для домашних питомцев: корм, аксессуары и игрушки с доставкой за 2 часа."
+   >
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <h1 class="hero-title">Уникальный уход для вашего хищника</h1>
+          <p class="hero-subtitle">Доставим всё необходимое за 2 часа</p>
+
+          <form class="hero-form" id="hero-form">
+            <input
+              type="text"
+              placeholder="Введите адрес доставки"
+              class="hero-input"
+              required
+           >
+            <button type="submit" class="btn btn-primary">Заказать</button>
+          </form>
+        </div>
+
+        <div class="hero-image">
+          <img src="img/cat_hero.webp" alt="Бенгальская кошка">
+        </div>
+      </section>
+
+      <section class="how-it-works">
+        <h2 class="section-title">Как это работает</h2>
+
+        <div class="cards-stack">
+          <article class="card-step">
+            <p class="step-number">
+              1. Выбираете товар <br>
+              Добавляете нужное в корзину
+            </p>
+          </article>
+
+          <article class="card-step">
+            <p class="step-number">
+              2. Указываете адрес <br>
+              Выбираете удобное время
+            </p>
+          </article>
+
+          <article class="card-step">
+            <p class="step-number">
+              3. Мы собираем заказ <br>
+              Курьер выезжает к вам
+            </p>
+          </article>
+
+          <article class="card-step">
+            <p class="step-number">
+              4. Получаете за 2 часа <br>
+              Курьер привозит заказ прямо к двери
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="categories">
+        <h2 class="section-title">Популярные категории</h2>
+
+        <div class="categories-grid">
+          <a href="pages/catalog.html" class="category-card">
+            <img src="img/icon_cat_sid_brown.svg" alt="Кошки">
+            <span>Кошки</span>
+          </a>
+
+          <a href="pages/catalog.html" class="category-card">
+            <img src="img/icon_dog.svg" alt="Собаки">
+            <span>Собаки</span>
+          </a>
+
+          <a href="pages/catalog.html" class="category-card">
+            <img src="img/icon_food.svg" alt="Корма">
+            <span>Корма</span>
+          </a>
+
+          <a href="pages/catalog.html" class="category-card">
+            <img src="img/icon_play.svg" alt="Игрушки">
+            <span>Игрушки</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="cta-selection">
+        <div class="cta-content">
+          <h2 class="cta-title">
+            Не знаете, какой корм выбрать?<br>Подберём за 1 минуту!
+          </h2>
+        </div>
+        <a href="pages/food_selection.html" class="btn btn-secondary"
+          >Пройти тест</a
+        >
+      </section>
+
+      <aside class="about-lea">
+        <div class="lea-image">
+          <img src="img/lea_photo.png" alt="Бенгальская кошка Лея">
+        </div>
+
+        <div class="lea-content">
+          <h2 class="section-title">
+            Знакомьтесь, <span class="drop-cap">Л</span>ея
+          </h2>
+          <p>
+            Лея — наша бенгальская кошка и главный вдохновитель. Именно её
+            красивый окрас подсказал нам идею бренда. Мы создали этот сервис,
+            чтобы вы могли легко и быстро заботиться о своих питомцах, уделяя
+            внимание главному.
+          </p>
+        </div>
+      </aside>
+    </main>
+    <div id="footer-placeholder"></div>
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/hero-form.js"></script>
+  </body>
+</html>

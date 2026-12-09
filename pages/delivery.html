@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Доставка — Моккалея</title>
+
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../fonts/base.css">
+    <link rel="stylesheet" href="../fonts/header.css">
+    <link rel="stylesheet" href="../fonts/footer.css">
+    <link rel="stylesheet" href="../fonts/delivery.css">
+    <link rel="stylesheet" href="../fonts/responsive.css">
+<link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+    <link rel="apple-touch-icon" href="../img/logo.svg">
+    <meta
+      name="description"
+      content="Доставка и оплата в «Моккалее»: сроки, стоимость и бесплатная доставка от 3000 рублей."
+    />
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
+
+    <main class="page">
+      <div class="breadcrumbs">
+        <a href="../index.html">Главная</a> &gt; Доставка
+      </div>
+
+      <h1 class="page-title">Доставка и оплата</h1>
+      <p class="page-lead">
+        Привозим всё необходимое за 2 часа по Москве и до следующего дня — по России.
+        Собираем заказ бережно, а курьер держит вас в курсе каждого шага.
+      </p>
+
+      <section class="delivery-grid" aria-label="Способы доставки">
+        <article class="info-card">
+          <div class="info-card__icon icon-delivery"></div>
+          <h2 class="info-card__title">Экспресс за 2 часа</h2>
+          <p class="info-card__text">Москва и МО. Курьер выезжает сразу после сборки заказа.</p>
+          <div class="info-card__price">349 <span class="js-sum">₽</span></div>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card__icon icon-box"></div>
+          <h2 class="info-card__title">На следующий день</h2>
+          <p class="info-card__text">Санкт-Петербург, Казань, Тверь и другие города.</p>
+          <div class="info-card__price">299 <span class="js-sum">₽</span></div>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card__icon icon-home"></div>
+          <h2 class="info-card__title">Самовывоз</h2>
+          <p class="info-card__text">Готово через час. Заберите в удобном пункте выдачи.</p>
+          <div class="info-card__price">бесплатно</div>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card__icon icon-gift"></div>
+          <h2 class="info-card__title">Бесплатно от 3 000 <span class="js-sum">₽</span></h2>
+          <p class="info-card__text">На любую доставку по Москве и области.</p>
+          <div class="info-card__price">0 <span class="js-sum">₽</span></div>
+        </article>
+      </section>
+
+      <section class="delivery-split">
+        <div class="delivery-steps">
+          <h2 class="page-subtitle page-subtitle--left">Как проходит доставка</h2>
+          <ol class="steps-list">
+            <li class="steps-list__item">
+              <span class="steps-list__num">1</span>
+              <div>
+                <strong>Выбираете товар</strong>
+                <p>Добавляете нужное в корзину — мы сразу видим заказ.</p>
+              </div>
+            </li>
+            <li class="steps-list__item">
+              <span class="steps-list__num">2</span>
+              <div>
+                <strong>Указываете адрес</strong>
+                <p>Выбираете удобное время и способ оплаты.</p>
+              </div>
+            </li>
+            <li class="steps-list__item">
+              <span class="steps-list__num">3</span>
+              <div>
+                <strong>Мы собираем заказ</strong>
+                <p>Проверяем сроки годности и упаковываем каждую покупку.</p>
+              </div>
+            </li>
+            <li class="steps-list__item">
+              <span class="steps-list__num">4</span>
+              <div>
+                <strong>Получаете за 2 часа</strong>
+                <p>Курьер привозит заказ прямо к двери.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="delivery-side">
+          <h2 class="page-subtitle page-subtitle--left">Оплата</h2>
+          <ul class="plain-list">
+            <li>Картой онлайн при оформлении заказа</li>
+            <li>Картой курьеру при получении</li>
+            <li>Наличными курьеру</li>
+            <li>СБП по QR-коду</li>
+          </ul>
+
+          <div class="calc">
+            <h3 class="calc__title">Калькулятор доставки</h3>
+            <label class="field">
+              <span class="field__label">Сумма заказа, руб.</span>
+              <input type="number" id="calc-sum" min="0" step="100" placeholder="Введите сумму" />
+            </label>
+            <label class="field">
+              <span class="field__label">Зона</span>
+              <select id="calc-zone" class="field__select">
+                <option value="moscow">Москва и МО — 2 часа</option>
+                <option value="region">Другие города — на следующий день</option>
+                <option value="pickup">Самовывоз</option>
+              </select>
+            </label>
+            <p class="calc__result" id="calc-result">Доставка: —</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="faq">
+        <h2 class="page-subtitle page-subtitle--left">Частые вопросы</h2>
+        <details class="faq__item">
+          <summary>Можно ли поменять адрес после заказа?</summary>
+          <p>Да, если курьер ещё не выехал. Позвоните нам и продиктуйте новый адрес.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Что делать, если товар не подошёл?</summary>
+          <p>Неоткрытый корм можно вернуть в течение 14 дней. Списание денег — на карту в течение 3 дней.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Как узнать, где курьер?</summary>
+          <p>Курьер пишет вам в мессенджер при старте доставки. Также статус есть в <a href="profile.html">профиле</a>.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Работаете ли вы в выходные?</summary>
+          <p>Да, мы доставляем ежедневно с 9:00 до 22:00.</p>
+        </details>
+      </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/components.js"></script>
+    <script src="../js/delivery.js"></script>
+  </body>
+</html>

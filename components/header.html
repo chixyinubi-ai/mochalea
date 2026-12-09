@@ -1,0 +1,88 @@
+<header class="header" id="site-header">
+  <button
+    type="button"
+    class="burger"
+    id="burger-toggle"
+    aria-label="Открыть меню"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <a href="index.html" class="logo">
+    <img src="img/logo_site.svg" alt="Логотип Моккалея" />
+  </a>
+
+  <div class="city">
+    <div class="custom-select">
+      <div class="custom-select__trigger">
+        <span>Москва и МО</span>
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="custom-select__options">
+        <li>Москва и МО</li>
+        <li>Санкт-Петербург и Ленобласть</li>
+        <li>Казань</li>
+        <li>Тверь</li>
+        <li>Новосибирск</li>
+        <li>Нижний Новгород</li>
+        <li>Екатеринбург</li>
+        <li>Краснодарский край</li>
+        <li>Ростов-на-Дону</li>
+        <li>Иркутск</li>
+      </ul>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <ul class="menu">
+      <li><a href="pages/catalog.html">Каталог</a></li>
+      <li><a href="pages/food_selection.html">Подбор корма</a></li>
+      <li><a href="pages/delivery.html">Доставка</a></li>
+      <li><a href="pages/about_us.html">О нас</a></li>
+    </ul>
+  </nav>
+
+  <div class="actions">
+    <div class="search">
+      <button type="button" class="search-btn" id="search-toggle">Поиск</button>
+      <form
+        action="pages/catalog.html"
+        method="GET"
+        class="search-form"
+        id="search-form"
+      >
+        <input
+          type="text"
+          name="q"
+          placeholder="Что ищем?"
+          class="search-input"
+          required
+        />
+        <button type="submit" class="search-submit">Найти</button>
+      </form>
+    </div>
+    <a href="pages/profile.html" class="action-link">Профиль</a>
+    <a href="pages/basket.html" class="action-link cart-link">
+      Корзина <span class="cart-count">0</span>
+    </a>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul class="mobile-menu__list">
+      <li><a href="pages/catalog.html">Каталог</a></li>
+      <li><a href="pages/food_selection.html">Подбор корма</a></li>
+      <li><a href="pages/delivery.html">Доставка</a></li>
+      <li><a href="pages/about_us.html">О нас</a></li>
+      <li><a href="pages/profile.html">Профиль</a></li>
+      <li><a href="pages/basket.html">Корзина <span class="cart-count">0</span></a></li>
+    </ul>
+    <form action="pages/catalog.html" method="GET" class="mobile-menu__search">
+      <input type="text" name="q" placeholder="Поиск по каталогу" required />
+      <button type="submit" class="btn btn-primary">Найти</button>
+    </form>
+  </div>
+</header>

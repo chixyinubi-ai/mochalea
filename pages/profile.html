@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Профиль — Моккалея</title>
+
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../fonts/base.css">
+    <link rel="stylesheet" href="../fonts/header.css">
+    <link rel="stylesheet" href="../fonts/footer.css">
+    <link rel="stylesheet" href="../fonts/basket.css">
+    <link rel="stylesheet" href="../fonts/profile.css">
+    <link rel="stylesheet" href="../fonts/product.css">
+    <link rel="stylesheet" href="../fonts/responsive.css">
+<link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+    <link rel="apple-touch-icon" href="../img/logo.svg">
+    <meta
+      name="description"
+      content="Личный кабинет «Моккалеи»: данные покупателя, история заказов и список избранных товаров."
+    />
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
+
+    <main class="page">
+      <div class="breadcrumbs">
+        <a href="../index.html">Главная</a> &gt; Профиль
+      </div>
+
+      <h1 class="page-title">Личный кабинет</h1>
+
+      <div class="profile-layout">
+        <section class="profile-card">
+          <div class="profile-card__avatar" id="profile-avatar">М</div>
+          <h2 class="profile-card__name" id="profile-name">Гость</h2>
+          <p class="profile-card__hint" id="profile-hint">
+            Заполните данные — и мы подставим их при оформлении заказа.
+          </p>
+
+          <form class="profile-form" id="profile-form" novalidate>
+            <label class="field">
+              <span class="field__label">Имя</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Елизавета" />
+            </label>
+            <label class="field">
+              <span class="field__label">Телефон</span>
+              <input type="tel" name="phone" autocomplete="tel" placeholder="+7 (999) 000-00-00" />
+            </label>
+            <label class="field">
+              <span class="field__label">E-mail</span>
+              <input type="email" name="email" autocomplete="email" placeholder="mail@example.ru" />
+            </label>
+            <label class="field">
+              <span class="field__label">Адрес доставки</span>
+              <input type="text" name="address" autocomplete="street-address" placeholder="Город, улица, дом" />
+            </label>
+            <label class="field">
+              <span class="field__label">Мой питомец</span>
+              <select name="pet" class="field__select">
+                <option value="">Не указан</option>
+                <option value="cats">Кошки</option>
+                <option value="dogs">Собаки</option>
+                <option value="rodents">Грызуны</option>
+                <option value="birds">Птицы</option>
+              </select>
+            </label>
+            <label class="filter-option profile-subscribe">
+              <input type="checkbox" name="subscribed" />
+              <span>Присылать скидки и новости доставки</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary profile-save">Сохранить</button>
+            <p class="form-status" id="profile-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="profile-addresses" id="profile-addresses"></div>
+        </section>
+
+        <section class="profile-orders">
+          <div class="profile-orders__head">
+            <h2 class="page-subtitle page-subtitle--left">Мои заказы</h2>
+            <span class="profile-orders__count" id="orders-count"></span>
+          </div>
+
+          <div class="orders-list" id="orders-list"></div>
+
+          <div class="empty-state empty-state--compact" id="orders-empty" hidden>
+            <div class="empty-state__icon icon-box"></div>
+            <h3 class="empty-state__title">Заказов пока нет</h3>
+            <p class="empty-state__text">Оформите первый заказ — он сразу появится здесь.</p>
+            <a href="catalog.html" class="btn btn-primary">В каталог</a>
+          </div>
+
+          <div class="profile-wish">
+            <h2 class="page-subtitle page-subtitle--left">Избранное</h2>
+            <div class="product-grid product-grid--compact" id="wish-grid"></div>
+            <p class="muted" id="wish-empty">Пока ничего не выбрано. Нажмите <span class="icon-heart icon-heart--inline" aria-hidden="true"></span> на карточке товара.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/orders.js"></script>
+    <script src="../js/product-actions.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/profile.js"></script>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Подбор корма — Моккалея</title>
+
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../fonts/base.css">
+    <link rel="stylesheet" href="../fonts/header.css">
+    <link rel="stylesheet" href="../fonts/footer.css">
+    <link rel="stylesheet" href="../fonts/quiz.css">
+    <link rel="stylesheet" href="../fonts/product.css">
+    <link rel="stylesheet" href="../fonts/responsive.css">
+<link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+    <link rel="apple-touch-icon" href="../img/logo.svg">
+    <meta
+      name="description"
+      content="Подбор корма для питомца за 1 минуту: ответьте на несколько вопросов и получите рекомендацию."
+    />
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
+    <main class="quiz-page">
+      <section class="quiz-step active" id="step-1">
+        <div class="quiz-progress">
+          <div class="progress-bar" style="width: 50%"></div>
+        </div>
+
+        <h2 class="quiz-title">Шаг 1. Кто ваш питомец?</h2>
+        <p class="quiz-subtitle">Выберите вид животного</p>
+
+        <div class="quiz-options">
+          <button
+            type="button"
+            class="quiz-card"
+            data-type="pet"
+            data-value="cats"
+          >
+            <img src="../img/icon_cat_sid_brown.svg" alt="Кошки" />
+            <span>Кошки</span>
+          </button>
+          <button
+            type="button"
+            class="quiz-card"
+            data-type="pet"
+            data-value="dogs"
+          >
+            <img src="../img/icon_dog.svg" alt="Собаки" />
+            <span>Собаки</span>
+          </button>
+          <button
+            type="button"
+            class="quiz-card"
+            data-type="pet"
+            data-value="rodents"
+          >
+            <img src="../img/icon_hamster.svg" alt="Грызуны" />
+            <span>Грызуны</span>
+          </button>
+          <button
+            type="button"
+            class="quiz-card"
+            data-type="pet"
+            data-value="birds"
+          >
+            <img src="../img/icon_parrot.svg" alt="Птицы" />
+            <span>Птицы</span>
+          </button>
+        </div>
+
+        <div class="quiz-actions">
+          <button
+            type="button"
+            id="next-btn-1"
+            class="btn btn-primary"
+            disabled
+          >
+            Далее
+          </button>
+        </div>
+      </section>
+
+      <section class="quiz-step" id="step-2">
+        <div class="quiz-progress">
+          <div class="progress-bar" style="width: 100%"></div>
+        </div>
+
+        <h2 class="quiz-title">Шаг 2. Что важно для питомца?</h2>
+        <p class="quiz-subtitle">Выберите приоритеты (можно несколько)</p>
+
+        <div class="quiz-options quiz-options--vertical">
+          <button
+            type="button"
+            class="quiz-card quiz-card--wide"
+            data-type="need"
+            data-value="wool"
+          >
+            <span>Красивая шерсть и кожа</span>
+          </button>
+          <button
+            type="button"
+            class="quiz-card quiz-card--wide"
+            data-type="need"
+            data-value="active"
+          >
+            <span>Активный образ жизни</span>
+          </button>
+          <button
+            type="button"
+            class="quiz-card quiz-card--wide"
+            data-type="need"
+            data-value="digestion"
+          >
+            <span>Чувствительное пищеварение</span>
+          </button>
+          <button
+            type="button"
+            class="quiz-card quiz-card--wide"
+            data-type="need"
+            data-value="weight"
+          >
+            <span>Контроль веса</span>
+          </button>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" id="back-btn-2" class="btn btn-secondary">
+            Назад
+          </button>
+          <button
+            type="button"
+            id="next-btn-2"
+            class="btn btn-primary"
+            disabled
+          >
+            Далее
+          </button>
+        </div>
+      </section>
+
+      <section class="quiz-step" id="step-3">
+        <h1 class="result-main-title">Мы подобрали идеальный корм!</h1>
+        <div class="result-container" id="result-container"></div>
+        <a href="catalog.html" class="result-link">Посмотреть весь каталог</a>
+      </section>
+    </main>
+    <div id="footer-placeholder"></div>
+    <script src="../js/components.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/product-actions.js"></script>
+    <script src="../js/food_selection.js"></script>
+  </body>
+</html>

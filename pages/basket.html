@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Корзина — Моккалея</title>
+
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../fonts/base.css">
+    <link rel="stylesheet" href="../fonts/header.css">
+    <link rel="stylesheet" href="../fonts/footer.css">
+    <link rel="stylesheet" href="../fonts/basket.css">
+    <link rel="stylesheet" href="../fonts/product.css">
+    <link rel="stylesheet" href="../fonts/responsive.css">
+<link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+    <link rel="apple-touch-icon" href="../img/logo.svg">
+    <meta
+      name="description"
+      content="Корзина заказа в «Моккалее»: проверьте состав заказа, количество товаров и итоговую сумму."
+    />
+  </head>
+  <body>
+    <div id="header-placeholder"></div>
+
+    <main class="page">
+      <div class="breadcrumbs">
+        <a href="../index.html">Главная</a> &gt; <a href="catalog.html">Каталог</a> &gt; Корзина
+      </div>
+
+      <h1 class="page-title">Корзина</h1>
+
+      <div class="basket-layout" id="basket-layout">
+        <section class="basket-items" id="basket-items" aria-label="Товары в корзине"></section>
+
+        <aside class="basket-summary" id="basket-summary" aria-label="Итого">
+          <h2 class="basket-summary__title">Ваш заказ</h2>
+          <div class="basket-summary__row">
+            <span>Товаров</span>
+            <span id="summary-count">0</span>
+          </div>
+          <div class="basket-summary__row">
+            <span>Доставка</span>
+            <span id="summary-delivery">0 <span class="js-sum">₽</span></span>
+          </div>
+          <div class="basket-summary__row basket-summary__row--total">
+            <span>Итого</span>
+            <span id="summary-total">0 <span class="js-sum">₽</span></span>
+          </div>
+          <button type="button" class="btn btn-primary basket-checkout" id="checkout-btn">
+            Оформить заказ
+          </button>
+          <a href="catalog.html" class="basket-back">Продолжить покупки</a>
+        </aside>
+      </div>
+
+      <div class="empty-state" id="basket-empty" hidden>
+        <div class="empty-state__icon icon-paws"></div>
+        <h2 class="empty-state__title">Корзина пока пуста</h2>
+        <p class="empty-state__text">
+          Добавьте корм, игрушки или аксессуары — и мы доставим их за 2 часа.
+        </p>
+        <a href="catalog.html" class="btn btn-primary">Перейти в каталог</a>
+      </div>
+
+      <section class="checkout" id="checkout" hidden>
+        <h2 class="page-subtitle">Оформление доставки</h2>
+
+        <form class="checkout-form" id="checkout-form" novalidate>
+          <div class="form-row">
+            <label class="field">
+              <span class="field__label">Ваше имя</span>
+              <input type="text" name="name" required autocomplete="name" placeholder="Елизавета" />
+              <small class="field__error" data-error-for="name"></small>
+            </label>
+            <label class="field">
+              <span class="field__label">Телефон</span>
+              <input
+                type="tel"
+                name="phone"
+                required
+                autocomplete="tel"
+                placeholder="+7 (999) 000-00-00"
+              />
+              <small class="field__error" data-error-for="phone"></small>
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field__label">Адрес доставки</span>
+            <input
+              type="text"
+              name="address"
+              required
+              autocomplete="street-address"
+              placeholder="Город, улица, дом, квартира"
+            />
+            <small class="field__error" data-error-for="address"></small>
+          </label>
+
+          <fieldset class="pay-method">
+            <legend class="field__label">Способ оплаты</legend>
+            <label class="radio-option">
+              <input type="radio" name="pay" value="card" checked />
+              <span>Картой онлайн</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="pay" value="cash" />
+              <span>При получении</span>
+            </label>
+          </fieldset>
+
+          <div class="checkout-total">
+            К оплате: <strong id="checkout-total">0 <span class="js-sum">₽</span></strong>
+          </div>
+
+          <div class="checkout-actions">
+            <button type="submit" class="btn btn-primary">Подтвердить заказ</button>
+            <button type="button" class="btn btn-secondary" id="cancel-checkout">
+              Назад в корзину
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="order-done" id="order-done" hidden>
+        <div class="order-done__icon icon-check"></div>
+        <h2 class="order-done__title">Заказ оформлен!</h2>
+        <p class="order-done__text">
+          Номер заказа: <strong id="order-number"></strong><br />
+          Курьер приедет в течение 2 часов. Заказ сохранён в
+          <a href="profile.html">профиле</a>.
+        </p>
+        <a href="catalog.html" class="btn btn-primary">Вернуться в каталог</a>
+      </section>
+
+      <section class="also" id="also">
+        <h2 class="page-subtitle">Может понравиться</h2>
+        <div class="product-grid product-grid--compact" id="also-grid"></div>
+      </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/orders.js"></script>
+    <script src="../js/product-actions.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/basket.js"></script>
+  </body>
+</html>
