@@ -55,8 +55,9 @@ function initHeaderLogic() {
   }
 
   const headerSearch = document.getElementById("search-form");
-  if (headerSearch && !window.location.pathname.includes("/pages/catalog.html")) {
-    headerSearch.setAttribute("action", "../pages/search.html");
+  if (headerSearch) {
+    const onSubpage = window.location.pathname.includes("/pages/");
+    headerSearch.setAttribute("action", onSubpage ? "search.html" : "pages/search.html");
   }
   if (headerSearch) {
     const input = headerSearch.querySelector("input[name='q']");

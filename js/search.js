@@ -56,6 +56,14 @@ document.addEventListener("DOMContentLoaded", function () {
       .join("");
   }
 
+  /* синонимы: пользователь ищет "хомяк", а в каталоге "грызуны" */
+  const ALIASES = {
+    rodents: "хомяк хомячок мышь крыса дегу морская свинка кролик",
+    cats: "кот кошка котёнок котенок",
+    dogs: "пёс пес собака щенок щенок",
+    birds: "птица попугай канарейка",
+  };
+
   function matches(p, q) {
     const haystack = [
       p.title,
@@ -63,6 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
       MokUtil.CATEGORY_TITLES[p.category],
       MokUtil.TYPE_TITLES[p.type],
       MokUtil.NEED_TITLES[p.need],
+      ALIASES[p.category] || "",
     ]
       .join(" ")
       .toLowerCase();

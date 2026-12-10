@@ -7,7 +7,7 @@ const products = [
     need: "wool",
     title: "Корм для кошек с лососем 1.5 кг",
     price: 1867,
-    image: "../img/cat_food_4.png",
+    image: "../img/cat_food_4.jpg",
     desc: "Для красивой шерсти.",
   },
   {
@@ -17,7 +17,7 @@ const products = [
     need: "active",
     title: "Корм для активных кошек 2 кг",
     price: 2100,
-    image: "../img/cat_food_2.png",
+    image: "../img/cat_food_2.jpg",
     desc: "Высокое содержание белка.",
   },
   {
@@ -27,7 +27,7 @@ const products = [
     need: "digestion",
     title: "Корм для чувствительного пищеварения",
     price: 1350,
-    image: "../img/cat_food_3.png",
+    image: "../img/cat_food_3.jpg",
     desc: "Легкоусвояемый состав.",
   },
   {
@@ -79,7 +79,7 @@ const products = [
     need: "wool",
     title: "Корм для блестящей шерсти",
     price: 3800,
-    image: "../img/food_dog_3.png",
+    image: "../img/dog_food_2.jpg",
     desc: "С Омега-3.",
   },
 
@@ -91,7 +91,7 @@ const products = [
     need: "active",
     title: "Корм для грызунов",
     price: 500,
-    image: "../img/food_bird_1.png",
+    image: "../img/hamster_food.png",
     desc: "Сбалансированный состав.",
   },
 
@@ -167,7 +167,7 @@ const products = [
     need: "none",
     title: "Худи для собак",
     price: 1900,
-    image: "../img/hoodie_beige.webp",
+    image: "../img/sweater_leo.webp",
     desc: "Модная одежда.",
   },
 
@@ -230,7 +230,7 @@ const products = [
     need: "wool",
     title: "Шампунь для собак",
     price: 950,
-    image: "../img/shampoo.png",
+    image: "../img/liquid_feed_cat.jpg",
     desc: "Глубокое очищение.",
   },
 
@@ -241,7 +241,7 @@ const products = [
     need: "wool",
     title: "Пуходерка для кошек",
     price: 600,
-    image: "../img/slicker_brush.png",
+    image: "../img/slicker_brush.jpg",
     desc: "Для вычесывания шерсти.",
   },
   {

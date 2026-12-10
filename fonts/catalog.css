@@ -146,9 +146,14 @@
 
 .price-input::-webkit-outer-spin-button,
 .price-input::-webkit-inner-spin-button {
-  opacity: 1;
-  height: 1.375rem;
-  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.price-input {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 .catalog-content {

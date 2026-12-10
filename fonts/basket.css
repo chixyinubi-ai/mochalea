@@ -251,11 +251,14 @@
 .order-done__icon {
   width: 4.375rem;
   height: 4.375rem;
-  margin: 0 auto 0.875rem;
+  margin: 0 auto 1rem;
   border-radius: 50%;
   background: var(--color-accent);
+  background-image: url("../img/paws_brown.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 58%;
   color: var(--color-primary);
-  font-size: 2.25rem;
   display: flex;
   align-items: center;
   justify-content: center;

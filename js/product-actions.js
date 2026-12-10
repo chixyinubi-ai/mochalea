@@ -1,8 +1,3 @@
-/* ==========================================================
-   Общие обработчики карточек товара (корзина + избранное)
-   Работает на любой странице, где есть .product-card
-   ========================================================== */
-
 document.addEventListener("click", function (e) {
   const addBtn = e.target.closest("[data-add]");
   if (addBtn && typeof MokCart !== "undefined") {

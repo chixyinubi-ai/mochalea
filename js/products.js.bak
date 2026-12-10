@@ -91,7 +91,7 @@ const products = [
     need: "active",
     title: "Корм для грызунов",
     price: 500,
-    image: "../img/food_bird_1.png",
+    image: "../img/hamster_food.png",
     desc: "Сбалансированный состав.",
   },
 
