@@ -15,12 +15,29 @@ document.addEventListener("DOMContentLoaded", function () {
   const cancelBtn = document.getElementById("cancel-checkout");
   const form = document.getElementById("checkout-form");
 
-  const FREE_FROM = 3000;
-  const DELIVERY = 349;
+  /* условия доставки по городам */
+  const CITY_RATES = {
+    "Москва и МО": { price: 349, freeFrom: 3000 },
+    "Санкт-Петербург и Ленобласть": { price: 299, freeFrom: 3000 },
+    "Казань": { price: 299, freeFrom: 3500 },
+    "Тверь": { price: 299, freeFrom: 3500 },
+    "Нижний Новгород": { price: 399, freeFrom: 4000 },
+    "Новосибирск": { price: 499, freeFrom: 5000 },
+    "Екатеринбург": { price: 449, freeFrom: 4500 },
+    "Краснодарский край": { price: 449, freeFrom: 4500 },
+    "Ростов-на-Дону": { price: 399, freeFrom: 4000 },
+    "Иркутск": { price: 549, freeFrom: 5000 },
+  };
+
+  function currentRate() {
+    const name = typeof MokOrders !== "undefined" ? MokOrders.city() : "Москва и МО";
+    return CITY_RATES[name] || CITY_RATES["Москва и МО"];
+  }
 
   function deliveryCost(subtotal) {
     if (!subtotal) return 0;
-    return subtotal >= FREE_FROM ? 0 : DELIVERY;
+    const rate = currentRate();
+    return subtotal >= rate.freeFrom ? 0 : rate.price;
   }
 
   function itemRow(p) {
@@ -151,6 +168,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   document.addEventListener("mok:cartchange", render);
+  document.addEventListener("mok:citychange", refreshTotals);
 
   checkoutBtn.addEventListener("click", function () {
     const prof = MokOrders.profile();

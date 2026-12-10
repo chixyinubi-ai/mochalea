@@ -5,17 +5,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!sumInput || !zoneSelect || !result) return;
 
-  const ZONES = {
-    moscow: { price: 349, freeFrom: 3000 },
-    region: { price: 299, freeFrom: 5000 },
-    pickup: { price: 0, freeFrom: 0 },
+  /* ставки по городам — те же, что в корзине */
+  const CITY_RATES = {
+    "Москва и МО": { price: 349, freeFrom: 3000 },
+    "Санкт-Петербург и Ленобласть": { price: 299, freeFrom: 3000 },
+    "Казань": { price: 299, freeFrom: 3500 },
+    "Тверь": { price: 299, freeFrom: 3500 },
+    "Нижний Новгород": { price: 399, freeFrom: 4000 },
+    "Новосибирск": { price: 499, freeFrom: 5000 },
+    "Екатеринбург": { price: 449, freeFrom: 4500 },
+    "Краснодарский край": { price: 449, freeFrom: 4500 },
+    "Ростов-на-Дону": { price: 399, freeFrom: 4000 },
+    "Иркутск": { price: 549, freeFrom: 5000 },
   };
+
+  const PICKUP = { price: 0, freeFrom: 0 };
+
+  function cityZone() {
+    const name = typeof MokOrders !== "undefined" ? MokOrders.city() : "Москва и МО";
+    return CITY_RATES[name] || CITY_RATES["Москва и МО"];
+  }
 
   const RUB = ' <span class="js-sum">₽</span>';
 
   function calc() {
     const sum = Math.max(0, parseInt(sumInput.value, 10) || 0);
-    const zone = ZONES[zoneSelect.value] || ZONES.moscow;
+    const zone = zoneSelect.value === "pickup" ? PICKUP : cityZone();
 
     let delivery = zone.price;
     if (zone.freeFrom && sum >= zone.freeFrom) delivery = 0;
@@ -48,5 +63,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   sumInput.addEventListener("input", calc);
   zoneSelect.addEventListener("change", calc);
+  document.addEventListener("mok:citychange", calc);
   calc();
 });

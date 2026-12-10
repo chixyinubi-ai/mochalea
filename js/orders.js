@@ -6,6 +6,7 @@ const MokOrders = (function () {
   const ORDERS_KEY = "mokkalea-orders";
   const PROFILE_KEY = "mokkalea-profile";
   const ADDRESS_KEY = "mokkalea-addresses";
+  const CITY_KEY = "mokkalea-city";
 
   function read(key, fallback) {
     try {
@@ -107,6 +108,25 @@ const MokOrders = (function () {
     return sliced;
   }
 
+  /* ---------- Город доставки ---------- */
+  function city() {
+    try {
+      return localStorage.getItem(CITY_KEY) || "Москва и МО";
+    } catch (e) {
+      return "Москва и МО";
+    }
+  }
+
+  function saveCity(name) {
+    if (!name) return;
+    try {
+      localStorage.setItem(CITY_KEY, name);
+    } catch (e) {
+      /* город не сохранится - работаем с текущим */
+    }
+    document.dispatchEvent(new CustomEvent("mok:citychange", { detail: { city: name } }));
+  }
+
   return {
     all,
     create,
@@ -117,5 +137,7 @@ const MokOrders = (function () {
     saveProfile,
     addresses,
     saveAddress,
+    city,
+    saveCity,
   };
 })();

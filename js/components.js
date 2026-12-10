@@ -69,10 +69,20 @@ function initHeaderLogic() {
   const selectOptions = document.querySelectorAll(".custom-select__options li");
 
   if (selectTrigger && selectOptions.length > 0) {
+    /* восстановить сохранённый город */
+    if (typeof MokOrders !== "undefined") {
+      const saved = MokOrders.city();
+      if (saved) {
+        const found = [...selectOptions].find((li) => li.textContent.trim() === saved);
+        if (found) selectTrigger.querySelector("span").textContent = saved;
+      }
+    }
+
     selectOptions.forEach((option) => {
       option.addEventListener("click", function () {
-        const selectedCity = this.textContent;
+        const selectedCity = this.textContent.trim();
         selectTrigger.querySelector("span").textContent = selectedCity;
+        if (typeof MokOrders !== "undefined") MokOrders.saveCity(selectedCity);
       });
     });
   }
